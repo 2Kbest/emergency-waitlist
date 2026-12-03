@@ -195,3 +195,117 @@ select:focus-visible {
 .link-back a {
     color: var(--user-blue);
 }
+/* ---------- Admin page ---------- */
+.admin-container {
+    max-width: 960px;
+}
+
+h2 {
+    font-size: 20px;
+    color: var(--admin-teal);
+    margin: 28px 0 8px;
+}
+
+.admin-message {
+    min-height: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--admin-teal);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.admin-table th {
+    background: var(--divider);
+    text-align: left;
+    padding: 10px 8px;
+}
+
+.admin-table td {
+    padding: 10px 8px;
+    border-top: 1px solid var(--divider);
+    vertical-align: middle;
+}
+
+.patient-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.empty {
+    color: var(--text-secondary);
+}
+
+/* Small coloured labels for pain and level (reuse .mild .moderate .severe .worst) */
+.badge {
+    display: inline-block;
+    border: 2px solid;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.due {
+    color: var(--worst-text);
+    font-weight: bold;
+}
+
+/* Admin buttons */
+.btn-admin {
+    min-height: 44px;
+    padding: 0 20px;
+    margin-top: 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #FFFFFF;
+    background: var(--admin-teal);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-small {
+    min-height: 44px;
+    min-width: 36px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--admin-teal);
+    background: var(--surface);
+    border: 2px solid var(--admin-teal);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Remove is red and set apart, so it isn't clicked by mistake */
+.btn-remove {
+    color: var(--worst-text);
+    border-color: var(--worst-border);
+    margin-left: 12px;
+}
+
+.triage-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.triage-controls select,
+.triage-controls input {
+    width: auto;
+    min-height: 36px;
+}
+
+.admin button:focus-visible {
+    outline-color: var(--admin-teal);
+}

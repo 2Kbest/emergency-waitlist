@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Triage - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+    <main class="container admin-container">
+        <h1>Hospital Triage - Admin</h1>
+        <p class="description">Triage new check-ins, then manage the queue. Level 1 is the most urgent.</p>
+
+        <p id="admin-message" class="admin-message" role="status" aria-live="polite"></p>
+
+        <!-- New check-ins the nurse hasn't triaged yet -->
+        <h2>Waiting for triage</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Pain</th>
+                    <th>Arrived</th>
+                    <th>Triage</th>
+                </tr>
+            </thead>
+            <tbody id="triage-body"></tbody>
+        </table>
+
+        <!-- Triaged patients, in queue order -->
+        <h2>Queue</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Pain</th>
+                    <th>Level</th>
+                    <th>Remaining</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="queue-body"></tbody>
+        </table>
+
+        <button type="button" id="refresh" class="btn-admin">Refresh</button>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

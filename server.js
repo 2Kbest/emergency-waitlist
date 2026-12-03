@@ -21,11 +21,15 @@ const pool = new Pool({
 });
 
 // GET /api/patients - the full queue for the Admin page
-// Not triaged yet first, then by priority level, then by arrival time
+// Not triaged yet first, then by priority level, then by arrival timef
 app.get('/api/patients', async (req, res) => {
     try {
         const result = await pool.query(
-            'SELECT * FROM patients ORDER BY priority_id ASC NULLS FIRST, arrival_time ASC'
+            `SELECT *,
+                    DATE_PART('year', AGE(date_of_birth)) AS age,
+                    estimated_wait - FLOOR(EXTRACT(EPOCH FROM (LOCALTIMESTAMP - arrival_time)) / 60) AS remaining
+             FROM patients
+             ORDER BY priority_id ASC NULLS FIRST, arrival_time ASC`
         );
         res.json(result.rows);
     } catch (err) {
@@ -118,6 +122,77 @@ app.post('/api/wait', async (req, res) => {
             triaged: true,
             remaining: Math.max(0, Number(patient.remaining))
         });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error. Please try again.' });
+        console.error('Database error', err.stack);
+    }
+});
+// PUT /api/patients/:id/triage - nurse sets priority level + estimated wait
+app.put('/api/patients/:id/triage', async (req, res) => {
+    const id = Number(req.params.id);
+    const priority = Number(req.body.priority);
+    const hours = Number(req.body.hours);
+
+    if (![1, 2, 3].includes(priority)) {
+        return res.status(400).json({ error: 'Choose a priority level from 1 to 3.' });
+    }
+    if (!(hours >= 0.5 && hours <= 48)) {
+        return res.status(400).json({ error: 'Enter an estimate between 0.5 and 48 hours.' });
+    }
+
+    try {
+        await pool.query(
+            'UPDATE patients SET priority_id = $1, estimated_wait = $2 WHERE patient_id = $3',
+            [priority, Math.round(hours * 60), id]
+        );
+        res.json({ ok: true });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error. Please try again.' });
+        console.error('Database error', err.stack);
+    }
+});
+
+// PUT /api/patients/:id/priority - bump up (-1) or down (+1), kept between 1 and 3
+app.put('/api/patients/:id/priority', async (req, res) => {
+    const id = Number(req.params.id);
+    const change = req.body.direction === 'up' ? -1 : 1;
+
+    try {
+        await pool.query(
+            'UPDATE patients SET priority_id = GREATEST(1, LEAST(3, priority_id + $1)) WHERE patient_id = $2 AND priority_id IS NOT NULL',
+            [change, id]
+        );
+        res.json({ ok: true });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error. Please try again.' });
+        console.error('Database error', err.stack);
+    }
+});
+
+// PUT /api/patients/:id/estimate - add or remove an hour (never below 30 minutes)
+app.put('/api/patients/:id/estimate', async (req, res) => {
+    const id = Number(req.params.id);
+    const change = Number(req.body.minutes) === -60 ? -60 : 60;
+
+    try {
+        await pool.query(
+            'UPDATE patients SET estimated_wait = GREATEST(30, estimated_wait + $1) WHERE patient_id = $2 AND estimated_wait IS NOT NULL',
+            [change, id]
+        );
+        res.json({ ok: true });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error. Please try again.' });
+        console.error('Database error', err.stack);
+    }
+});
+
+// DELETE /api/patients/:id - patient was seen by a provider, remove from the queue
+app.delete('/api/patients/:id', async (req, res) => {
+    const id = Number(req.params.id);
+
+    try {
+        await pool.query('DELETE FROM patients WHERE patient_id = $1', [id]);
+        res.json({ ok: true });
     } catch (err) {
         res.status(500).json({ error: 'Server error. Please try again.' });
         console.error('Database error', err.stack);
