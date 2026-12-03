@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Triage - Check In</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="user">
+    <main class="container">
+        <h1>Hospital Triage - User</h1>
+        <p class="description">Tell us why you came in. A triage nurse will review your check-in.</p>
+
+        <!-- Check-in form (hidden after a successful check-in) -->
+        <form id="checkin-form" novalidate>
+            <label for="name">Full name</label>
+            <input type="text" id="name" autocomplete="name">
+
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob">
+
+            <label for="card">Health card number</label>
+            <input type="text" id="card" placeholder="1234-567-890">
+
+            <label for="complaint">Chief complaint</label>
+            <select id="complaint">
+                <option value="">Choose one</option>
+                <optgroup label="Heart and chest">
+                    <option>Chest pain</option>
+                    <option>Racing or irregular heartbeat</option>
+                </optgroup>
+                <optgroup label="Breathing">
+                    <option>Shortness of breath</option>
+                    <option>Cough, cold, or flu</option>
+                </optgroup>
+                <optgroup label="Stomach">
+                    <option>Abdominal pain</option>
+                    <option>Nausea, vomiting, or diarrhea</option>
+                </optgroup>
+                <optgroup label="Head and nerves">
+                    <option>Headache</option>
+                    <option>Dizziness or fainting</option>
+                    <option>Confusion</option>
+                    <option>Seizure</option>
+                </optgroup>
+                <optgroup label="Injury">
+                    <option>Broken bone or sprain</option>
+                    <option>Cut or wound</option>
+                    <option>Burn</option>
+                    <option>Head injury</option>
+                    <option>Fall</option>
+                </optgroup>
+                <optgroup label="Skin">
+                    <option>Rash or skin problem</option>
+                    <option>Allergic reaction</option>
+                </optgroup>
+                <optgroup label="General">
+                    <option>Fever</option>
+                    <option>General weakness or feeling unwell</option>
+                </optgroup>
+                <optgroup label="Mental health">
+                    <option>Anxiety or mental health concern</option>
+                </optgroup>
+            </select>
+
+            <fieldset>
+                <legend>Pain level</legend>
+                <div class="pain-buttons">
+                    <button type="button" class="pain-button mild" data-pain="1" aria-pressed="false"><span class="pain-number">1</span><span class="pain-word">Mild</span></button>
+                    <button type="button" class="pain-button mild" data-pain="2" aria-pressed="false"><span class="pain-number">2</span><span class="pain-word">Mild</span></button>
+                    <button type="button" class="pain-button mild" data-pain="3" aria-pressed="false"><span class="pain-number">3</span><span class="pain-word">Mild</span></button>
+                    <button type="button" class="pain-button moderate" data-pain="4" aria-pressed="false"><span class="pain-number">4</span><span class="pain-word">Moderate</span></button>
+                    <button type="button" class="pain-button moderate" data-pain="5" aria-pressed="false"><span class="pain-number">5</span><span class="pain-word">Moderate</span></button>
+                    <button type="button" class="pain-button moderate" data-pain="6" aria-pressed="false"><span class="pain-number">6</span><span class="pain-word">Moderate</span></button>
+                    <button type="button" class="pain-button severe" data-pain="7" aria-pressed="false"><span class="pain-number">7</span><span class="pain-word">Severe</span></button>
+                    <button type="button" class="pain-button severe" data-pain="8" aria-pressed="false"><span class="pain-number">8</span><span class="pain-word">Severe</span></button>
+                    <button type="button" class="pain-button worst" data-pain="9" aria-pressed="false"><span class="pain-number">9</span><span class="pain-word">Worst</span></button>
+                    <button type="button" class="pain-button worst" data-pain="10" aria-pressed="false"><span class="pain-number">10</span><span class="pain-word">Worst</span></button>
+                </div>
+            </fieldset>
+
+            <p id="error" class="error" role="alert" hidden></p>
+
+            <button type="submit" class="btn-user">Submit check-in</button>
+        </form>
+
+        <!-- Shown after a successful check-in -->
+        <section id="confirmation" class="success" hidden>
+            <p>You're checked in, <strong id="confirm-name"></strong>.</p>
+            <p>Your code is</p>
+            <span id="confirm-code" class="code"></span>
+            <p>Keep this code. Use it with your name to check your wait.</p>
+            <p><a href="wait.html">Check my wait</a></p>
+        </section>
+    </main>
+
+    <script src="checkin.js"></script>
+</body>
+</html>

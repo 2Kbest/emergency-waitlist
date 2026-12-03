@@ -1,0 +1,163 @@
+/* styles.css - Hospital Triage design system (from Lab 10) */
+
+/* ---------- Colours (defined once, used everywhere) ---------- */
+:root {
+    --page: #F7F8FA;
+    --surface: #FFFFFF;
+    --text: #1E2430;
+    --text-secondary: #4A5262;
+    --border: #D5D9E0;
+    --divider: #E3E6EB;
+    --user-blue: #1F5FAD;
+    --admin-teal: #0E6E6E;
+    --selected-row: #E6F1F1;
+
+    /* Triage colours: background / border / text */
+    --mild-bg: #E3F1E4;     --mild-border: #2E7D32;     --mild-text: #1B5E20;
+    --moderate-bg: #FFF4CC; --moderate-border: #C99A00; --moderate-text: #6B5200;
+    --severe-bg: #FDE7D6;   --severe-border: #E8711A;   --severe-text: #8A3B00;
+    --worst-bg: #FBE3E3;    --worst-border: #C62828;    --worst-text: #8E1B1B;
+}
+
+/* ---------- Page ---------- */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background: var(--page);
+    color: var(--text);
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h1 {
+    font-size: 32px;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.user h1 { color: var(--user-blue); }
+.admin h1 { color: var(--admin-teal); }
+
+.description {
+    text-align: center;
+    color: var(--text-secondary);
+    margin: 0 0 24px;
+}
+
+/* ---------- Form fields ---------- */
+label,
+legend {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ---------- Pain buttons (number + word) ---------- */
+.pain-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pain-button {
+    min-width: 56px;
+    min-height: 52px;
+    border: 2px solid;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.pain-number { font-size: 16px; font-weight: bold; }
+.pain-word { font-size: 12px; }
+
+.mild     { background: var(--mild-bg);     border-color: var(--mild-border);     color: var(--mild-text); }
+.moderate { background: var(--moderate-bg); border-color: var(--moderate-border); color: var(--moderate-text); }
+.severe   { background: var(--severe-bg);   border-color: var(--severe-border);   color: var(--severe-text); }
+.worst    { background: var(--worst-bg);    border-color: var(--worst-border);    color: var(--worst-text); }
+
+/* Selected pain level: blue outline (white text on orange fails contrast) */
+.pain-button[aria-pressed="true"] {
+    outline: 4px solid var(--user-blue);
+    outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-user {
+    min-height: 44px;
+    padding: 0 20px;
+    margin-top: 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #FFFFFF;
+    background: var(--user-blue);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--user-blue);
+    outline-offset: 3px;
+}
+
+/* ---------- Messages ---------- */
+.error {
+    color: var(--worst-text);
+    background: var(--worst-bg);
+    border: 1px solid var(--worst-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 16px;
+}
+
+.success {
+    color: var(--mild-text);
+    background: var(--mild-bg);
+    border: 1px solid var(--mild-border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+
+.code {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin: 8px 0;
+    color: var(--text);
+}

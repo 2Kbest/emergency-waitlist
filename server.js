@@ -34,6 +34,52 @@ app.get('/api/patients', async (req, res) => {
     }
 });
 
+// Make a random 3-letter code, like "KQZ"
+function makeCode() {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let code = '';
+    for (let i = 0; i < 3; i++) {
+        code += letters[Math.floor(Math.random() * letters.length)];
+    }
+    return code;
+}
+
+// POST /api/patients - a patient checks in
+app.post('/api/patients', async (req, res) => {
+    const { name, dob, card, complaint, pain } = req.body;
+
+    // 1. Check the data
+    if (!name || !dob || !card || !complaint || !pain) {
+        return res.status(400).json({ error: 'Please fill in every field.' });
+    }
+    const painLevel = Number(pain);
+    if (!Number.isInteger(painLevel) || painLevel < 1 || painLevel > 10) {
+        return res.status(400).json({ error: 'Pain level must be between 1 and 10.' });
+    }
+
+    try {
+        // 2. Make a code that no other patient has
+        let code = makeCode();
+        let taken = await pool.query('SELECT 1 FROM patients WHERE code = $1', [code]);
+        while (taken.rows.length > 0) {
+            code = makeCode();
+            taken = await pool.query('SELECT 1 FROM patients WHERE code = $1', [code]);
+        }
+
+        // 3. Save the patient (arrival_time fills itself with NOW())
+        await pool.query(
+            'INSERT INTO patients (code, card_number, name, date_of_birth, chief_complaint, pain_level) VALUES ($1, $2, $3, $4, $5, $6)',
+            [code, card, name, dob, complaint, painLevel]
+        );
+
+        // 4. Send the code back to the page
+        res.status(201).json({ name: name, code: code });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error. Please try again.' });
+        console.error('Database error', err.stack);
+    }
+});
+
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
