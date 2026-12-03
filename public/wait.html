@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Triage - Check My Wait</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="user">
+    <main class="container">
+        <h1>Hospital Triage - User</h1>
+        <p class="description">Enter your name and 3-letter code to see your wait.</p>
+
+        <form id="wait-form" novalidate>
+            <label for="name">Full name</label>
+            <input type="text" id="name" autocomplete="name">
+
+            <label for="code">3-letter code</label>
+            <input type="text" id="code" class="code-input" maxlength="3" placeholder="ABC">
+
+            <p id="error" class="error" role="alert" hidden></p>
+
+            <button type="submit" class="btn-user">Check my wait</button>
+        </form>
+
+        <!-- Shown after a successful check -->
+        <section id="result" class="result" hidden aria-live="polite">
+            <p id="result-greeting"></p>
+            <span id="result-time" class="time"></span>
+            <p id="result-label"></p>
+        </section>
+
+        <p class="link-back"><a href="index.html">Back to check-in</a></p>
+    </main>
+
+    <script src="wait.js"></script>
+</body>
+</html>

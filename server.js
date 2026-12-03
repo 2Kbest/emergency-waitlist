@@ -80,6 +80,50 @@ app.post('/api/patients', async (req, res) => {
     }
 });
 
+// POST /api/wait - a patient checks their wait with name + code
+app.post('/api/wait', async (req, res) => {
+    const { name, code } = req.body;
+
+    if (!name || !code) {
+        return res.status(400).json({ error: 'Please enter your name and 3-letter code.' });
+    }
+
+    try {
+        // Find the patient, and let PostgreSQL work out the minutes remaining:
+        // estimated_wait - (minutes since arrival)
+        const result = await pool.query(
+            `SELECT name, chief_complaint, estimated_wait,
+                    estimated_wait - FLOOR(EXTRACT(EPOCH FROM (LOCALTIMESTAMP - arrival_time)) / 60) AS remaining
+             FROM patients
+             WHERE LOWER(name) = LOWER($1) AND code = UPPER($2)`,
+            [name.trim(), code.trim()]
+        );
+
+        // No match: wrong name or code, or the patient was already called
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: "We couldn't find a check-in with that name and code. If you've already been called, please see the triage desk." });
+        }
+
+        const patient = result.rows[0];
+
+        // Not triaged yet: no estimate to count down from
+        if (patient.estimated_wait === null) {
+            return res.json({ name: patient.name, complaint: patient.chief_complaint, triaged: false });
+        }
+
+        // Triaged: send the minutes remaining (never below 0)
+        res.json({
+            name: patient.name,
+            complaint: patient.chief_complaint,
+            triaged: true,
+            remaining: Math.max(0, Number(patient.remaining))
+        });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error. Please try again.' });
+        console.error('Database error', err.stack);
+    }
+});
+
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });

@@ -161,3 +161,37 @@ select:focus-visible {
     margin: 8px 0;
     color: var(--text);
 }
+/* ---------- Check my wait page ---------- */
+.code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-family: "Courier New", monospace;
+}
+
+.result {
+    margin-top: 24px;
+    padding: 20px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.time {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 56px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin: 8px 0;
+    color: var(--text);
+}
+
+.link-back {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.link-back a {
+    color: var(--user-blue);
+}
